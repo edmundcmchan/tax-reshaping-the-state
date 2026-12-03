@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>稅制重塑國家：從「財政之眼」看初稅畝與商鞅變法的帝國底座</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Non-Latin TC listed first, Broadsheet pairings preserved) */
+      --font-headline: 'Noto Serif TC', 'Bitter', serif;
+      --font-body: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans TC', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared Semantic & Focus */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      border-radius: var(--rounded);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin-bottom: var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    .lede {
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .num-tabular {
+      font-family: 'Bitter', 'Noto Serif TC', serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Masthead (Broadsheet Treatment 1) */
+    .masthead-wrap {
+      padding-top: var(--space-md);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .desk-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    /* Hairline Columns (Broadsheet Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    /* Section Open (Broadsheet Treatment 4) */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Bare Teal Tag (Broadsheet Treatment 5) - Only on --background */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      max-width: 58ch;
+    }
+    .pull-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons (Square Broadsheet) */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Stage Matrix (Section 1) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .stage-panel {
+      container-type: inline-size;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+    }
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .stage-dims {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md) var(--space-lg);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    @container (max-width: 500px) {
+      .stage-dims {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .dim-item {
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-md);
+    }
+    .dim-item.dim-highlight {
+      border-left-color: var(--primary);
+    }
+    .dim-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .dim-text {
+      font-size: 0.96875rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Filled Newsprint Aside (Rare filled object per Broadsheet rules) */
+    .dossier-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+    }
+    .dossier-box-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    /* Note: Inside filled panel, avoid teal text to maintain >= 4.5:1 contrast */
+    .dossier-box .tag-ink {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Interactive SVG Diagram Container */
+    .chart-frame {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) 0;
+      margin: var(--space-md) 0;
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: var(--space-xs);
+    }
+    .chart-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .svg-box {
+      width: 100%;
+      min-height: 260px;
+      display: block;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Chushumu Interactive Lab (Section 2) */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+    }
+    .control-field {
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .metric-cell {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-md);
+    }
+    .metric-cell:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+      color: var(--on-surface);
+      display: block;
+      margin: var(--space-xs) 0;
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Expandable Details (Progressive Disclosure) */
+    .accordion-list {
+      border-top: var(--rule-ink);
+      margin-top: var(--space-lg);
+    }
+    .accordion-item {
+      border-bottom: var(--rule-column);
+    }
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      min-height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      color: var(--primary);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      padding-bottom: var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+    }
+    .accordion-body[hidden] {
+      display: none;
+    }
+
+    /* Shang Yang 4 Pillars (Section 3) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin: var(--space-lg) 0 0;
+    }
+    .pillar-btn {
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pillar-btn:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .pillar-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .pillar-btn.is-active {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 3px 0 var(--primary);
+    }
+    .pillar-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .pillar-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .pillar-detail-box {
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .pillar-detail-col {
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+    }
+    .pillar-detail-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Comparison Table (Broadsheet spec) */
+    .table-scroll {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      font-size: 0.96875rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table th:first-child,
+    table.broadsheet-table td:first-child {
+      padding-left: 0;
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      width: 18%;
+    }
+
+    /* Interactive Timeline (Section 4) */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-list {
+      border-top: var(--rule-ink);
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      align-items: start;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-row:hover {
+      background-color: var(--surface-container-low);
+    }
+    .timeline-row.is-selected {
+      background-color: var(--primary-container);
+      padding-inline: var(--space-sm);
+    }
+    .timeline-year {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--primary);
+    }
+    .timeline-detail {
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Bar visual inside simulation */
+    .sim-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .sim-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sim-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .sim-bar-track {
+      width: 100%;
+      height: 18px;
+      background-color: var(--surface-container);
+      position: relative;
+    }
+    .sim-bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .fill-primary { background-color: var(--data-1); }
+    .fill-secondary { background-color: var(--data-2); }
+    .fill-context { background-color: var(--data-context); }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .source-card {
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+    }
+    .source-card:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-layout,
+      .lab-grid,
+      .pillar-detail-box,
+      .sources-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pillar-btn:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+      }
+      .pillar-btn:nth-child(4) {
+        border-top: var(--rule-column);
+      }
+      .pillar-detail-col {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .pillar-detail-col:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .stage-dims,
+      .metric-strip,
+      .pillars-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metric-cell {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .metric-cell:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .timeline-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .pillar-btn {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+      }
+      .pillar-btn:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span>歷史財政專題研析・國家形態演進錄</span>
+        <nav class="masthead-nav" aria-label="章節導覽">
+          <a href="#sec-eye">壹、財政之眼</a>
+          <a href="#sec-chushumu">貳、初稅畝</a>
+          <a href="#sec-shangyang">參、商鞅變法</a>
+          <a href="#sec-compare">肆、對比與時間軸</a>
+          <a href="#sec-legacy">伍、啟示與出處</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <span class="desk-kicker">依據文獻：《財政之眼》、《初稅畝》、《商鞅變法》</span>
+        <h1>稅制重塑國家：從封建城邦到集權帝國的財政演進</h1>
+        <p class="lede">
+          財政從不只是帳房裡的收支計算，而是國家汲取資源、建構權力與維持正當性的骨骼。透過「財政之眼」的制度透鏡，檢視西元前五九四年魯國「初稅畝」與前三五六年商鞅變法，如何逐步拆解貴族宗法城邦，鍛造出運作兩千餘年的中央集權帝國底座。
+        </p>
+
+        <div class="columns" aria-label="三大核心命題摘要">
+          <div>
+            <span class="tag">視角一｜《財政之眼》</span>
+            <h3>國家轉型的三階段密碼</h3>
+            <p>國家形態經歷城邦、帝國至現代國家的演進；公共財政始終在「提供公共品」與「強制徵集資源」的張力中決定文明興衰。</p>
+          </div>
+          <div>
+            <span class="tag">轉折二｜《初稅畝》</span>
+            <h3>稅基從「人身」轉向「土地」</h3>
+            <p>魯宣公十五年打破「藉而不稅」的井田舊制，依實際耕畝抽稅，催生土地私有化萌芽，動搖封建貴族采邑的財稅根基。</p>
+          </div>
+          <div>
+            <span class="tag">定型三｜《商鞅變法》</span>
+            <h3>耕戰體系與編戶機器</h3>
+            <p>結合軍功爵制、分異小農戶籍、什伍連坐與統一度量衡，將分散農業產出轉化為極高效率的中央集權動員體制。</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 財政之眼 -->
+    <section id="sec-eye" class="section-open reveal-section">
+      <span class="section-label">壹、《財政之眼》核心理論視角</span>
+      <h2>國家形態的三階段演進，與財政的雙重本質</h2>
+      <p>
+        觀察歷史上的王朝更迭與體制劇變，若僅從君主賢愚或戰場勝負著眼，往往只見表象。「財政之眼」的核心命題指出：<strong>一個國家的組織形態與治理邊界，根本上取決於它如何徵稅與如何花錢。</strong>當舊有的財政汲取模式無法支應時代危機（如戰爭規模擴大或人口土地變動），國家形態就必須被迫重組。
+      </p>
+
+      <div class="btn-group" role="group" aria-label="選擇國家形態演進階段">
+        <button type="button" class="btn is-active" data-stage="citystate" onclick="selectStateStage('citystate', this)">
+          階段一：城邦國家（封建采邑）
+        </button>
+        <button type="button" class="btn" data-stage="empire" onclick="selectStateStage('empire', this)">
+          階段二：帝國國家（中央集權）
+        </button>
+        <button type="button" class="btn" data-stage="modern" onclick="selectStateStage('modern', this)">
+          階段三：現代國家（公共財政）
+        </button>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left: Stage Details -->
+        <div class="stage-panel" aria-live="polite">
+          <div class="stage-meta-row">
+            <h3 id="stage-title">城邦國家：血緣分封與領主采邑</h3>
+            <span id="stage-period" class="tag">西周至春秋前期・前十一至前六世紀</span>
+          </div>
+          <p id="stage-summary">
+            政權由國都城邑與周邊受封貴族采邑構成，王權並不直接管理基層農民。財政建立在身分依附與領主自領地（公田）的勞役產出之上，規模狹小且高度分散。
+          </p>
+          <div class="stage-dims">
+            <div class="dim-item dim-highlight">
+              <span class="dim-label">徵稅對象與稅基</span>
+              <p id="stage-taxbase" class="dim-text">以「人身依附與勞役」為主，諸侯貢賦及農民在公田上的集體力役（「藉而不稅」）。</p>
+            </div>
+            <div class="dim-item">
+              <span class="dim-label">治理與行政觸角</span>
+              <p id="stage-admin" class="dim-text">政令止於世襲貴族與大夫采邑，缺乏直屬中央的職業官僚與全國性戶籍簿冊。</p>
+            </div>
+            <div class="dim-item">
+              <span class="dim-label">公共性供給</span>
+              <p id="stage-public" class="dim-text">有限度的祭祀禮儀、宗族防衛與城郭修築，公共福利與治安高度依附於宗法血緣。</p>
+            </div>
+            <div class="dim-item">
+              <span class="dim-label">內在財政張力</span>
+              <p id="stage-tension" class="dim-text">公田勞動誘因低落，一旦遭遇跨區域長期戰爭與鐵器開墾私田，貴族截留稅源導致國君財源枯竭。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Dual Nature Interactive Schematic -->
+        <aside class="dossier-box">
+          <div class="dossier-box-title">
+            <i data-lucide="scale" width="16" height="16" aria-hidden="true"></i>
+            <span>財政雙重性剖析：公共性 × 強制性</span>
+          </div>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+            《財政之眼》揭示，任何財政體系皆由兩股力量交織而成。點選下方狀態，觀察兩者失衡或協同對文明興衰的影響：
+          </p>
+          <div class="btn-group" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn is-active" data-balance="feudal" onclick="selectBalanceMode('feudal', this)">強制分散</button>
+            <button type="button" class="btn" data-balance="imperial" onclick="selectBalanceMode('imperial', this)">高強制汲取</button>
+            <button type="button" class="btn" data-balance="civic" onclick="selectBalanceMode('civic', this)">公共問責平衡</button>
+          </div>
+          <div class="chart-frame" style="margin: 0; border-bottom: 0;">
+            <svg id="fiscal-svg" class="svg-box" viewBox="0 0 380 215" role="img" aria-label="財政公共性與強制性結構示意圖" style="min-height: 215px;">
+              <!-- Axes -->
+              <line x1="42" y1="180" x2="355" y2="180" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="42" y1="20" x2="42" y2="180" stroke="var(--outline)" stroke-width="1.5" />
+              <!-- Gridlines -->
+              <line x1="42" y1="100" x2="355" y2="100" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="198" y1="20" x2="198" y2="180" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3,3" />
+              <!-- Axis labels -->
+              <text x="198" y="204" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)" font-weight="700">國家強制性與徵收穿透力 →</text>
+              <text x="18" y="100" text-anchor="middle" transform="rotate(-90 18 100)" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)" font-weight="700">公共性與治理回饋 →</text>
+
+              <!-- Reference markers -->
+              <rect x="65" y="122" width="12" height="12" fill="var(--data-context)" />
+              <text x="83" y="132" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">城邦采邑</text>
+
+              <rect x="275" y="92" width="12" height="12" fill="var(--data-context)" />
+              <text x="275" y="118" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">傳統集權帝國</text>
+
+              <rect x="275" y="34" width="12" height="12" fill="var(--data-context)" />
+              <text x="275" y="60" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">現代公共財政</text>
+
+              <!-- Active focal marker -->
+              <circle id="svg-focal-ring" cx="71" cy="128" r="16" fill="none" stroke="var(--primary)" stroke-width="2" />
+              <rect id="svg-focal-dot" x="65" y="122" width="12" height="12" fill="var(--primary)" />
+            </svg>
+            <p id="balance-caption" style="font-size: 0.9rem; margin: var(--space-sm) 0 0; color: var(--on-surface);">
+              <strong>強制分散（城邦采邑期）：</strong>王室無法穿透貴族領地直接課稅，公共防務仰賴諸侯臨時勤王，結構脆弱易於分裂。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 初稅畝 -->
+    <section id="sec-chushumu" class="section-open reveal-section">
+      <span class="section-label">貳、《初稅畝》制度里程碑（西元前五九四年）</span>
+      <h2>從「藉而不稅」到「履畝而稅」：封建解體的第一塊骨牌</h2>
+      <p>
+        西元前五九四年（魯宣公十五年），《春秋》記下僅僅三個字：「初稅畝。」這看似簡略的稅務調整，實則是中國財政史與國家史的分水嶺。在西周與春秋前期的井田架構下，農民的義務是在「公田」上付出勞役，而「私田」收成原則上免稅——這套制度稱為「藉而不稅」。
+      </p>
+      <p>
+        然而隨著鐵製農具與牛耕推廣，農民開墾私田的意願大增，公田卻因集體勞役缺乏激勵而荒蕪。面對列國爭霸日益高昂的軍費壓力，魯國決定不再執著於勞役形式，改為<strong>不論公田私田，一律按實際耕作土地面積十分抽一（履畝而稅）</strong>。
+      </p>
+
+      <!-- Interactive Chushumu Mechanism Simulator -->
+      <div class="lab-grid">
+        <div>
+          <h3 style="margin-bottom: var(--space-sm);">互動制度剖析：為何必須捨「勞役」而就「田畝」？</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            切換制度模型並調整農村耕地開發條件，觀察「稅基轉移」如何同時改寫國庫收入與農民產權地位（以下數值為依據制度邏輯建構之百畝聚落教學示意模型）。
+          </p>
+
+          <div class="btn-group" role="group" aria-label="切換井田制與初稅畝">
+            <button type="button" class="btn is-active" id="btn-jingtian" onclick="setChushumuMode('jingtian')">
+              舊制：井田「藉而不稅」
+            </button>
+            <button type="button" class="btn" id="btn-shuimu" onclick="setChushumuMode('shuimu')">
+              新制：魯國「初稅畝」
+            </button>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="slider-private-land">
+              <span>鐵犁牛耕促成之「私田開墾比例」</span>
+              <span id="val-private-land" class="num-tabular">40%</span>
+            </label>
+            <input type="range" id="slider-private-land" min="10" max="80" step="5" value="40" oninput="updateChushumuLab()">
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="slider-effort">
+              <span>公田集體勞役相較私田之「出工效率」</span>
+              <span id="val-effort" class="num-tabular">55%</span>
+            </label>
+            <input type="range" id="slider-effort" min="30" max="90" step="5" value="55" oninput="updateChushumuLab()">
+          </div>
+        </div>
+
+        <div>
+          <div style="border-bottom: var(--rule-column); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+            <span id="lab-mode-tag" class="tag">當前檢視：井田制（徵收人身勞役）</span>
+            <h3 id="lab-mode-heading" style="margin-top: var(--space-xs);">公田怠工與稅基流失的結構困局</h3>
+          </div>
+
+          <div class="sim-bars">
+            <div class="sim-bar-row">
+              <div class="sim-bar-head">
+                <span>國家實收稅糧指數（反映國庫與軍費能力）</span>
+                <span id="bar-state-num" class="num-tabular">33 單位</span>
+              </div>
+              <div class="sim-bar-track">
+                <div id="bar-state-fill" class="sim-bar-fill fill-primary" style="width: 33%;"></div>
+              </div>
+            </div>
+
+            <div class="sim-bar-row">
+              <div class="sim-bar-head">
+                <span>農戶可支配剩餘指數（生產激勵與私有累積）</span>
+                <span id="bar-farmer-num" class="num-tabular">67 單位</span>
+              </div>
+              <div class="sim-bar-track">
+                <div id="bar-farmer-fill" class="sim-bar-fill fill-secondary" style="width: 67%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-label">核心稅基</span>
+              <span id="metric-taxbase" class="metric-value" style="font-size: 1.15rem;">公田力役</span>
+              <span id="metric-taxbase-note" class="metric-delta">依附身分</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">產權訊號</span>
+              <span id="metric-property" class="metric-value" style="font-size: 1.15rem;">貴族領有</span>
+              <span id="metric-property-note" class="metric-delta">私田處於灰色地帶</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">制度結果</span>
+              <span id="metric-outcome" class="metric-value" style="font-size: 1.15rem;">國庫拮据</span>
+              <span id="metric-outcome-note" class="metric-delta">無法應對爭霸</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        「初稅畝」真正的歷史重量，不在於稅率本身，而在於國家第一次跨越了貴族宗法采邑的中介，直接將課稅的尺規量在每一畝實際產出的土地上——土地私有權的萌芽與郡縣帝國的財政地基，自此同源而生。
+        <cite>綜合論點依據：《財政之眼》、《初稅畝》核心評析</cite>
+      </blockquote>
+
+      <!-- Expandable Deeper Readings -->
+      <div class="accordion-list" aria-label="初稅畝文獻延伸詳解">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>詳解一：何謂「履畝而稅」？《左傳》與《公羊傳》對稅制變革的詮釋</span>
+            <i data-lucide="chevron-down" class="accordion-icon" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-body" hidden>
+            <p>
+              《左傳》指出「非禮也。穀出不過藉，以豐財也」，《公羊傳》亦載「初稅畝，履畝而稅也」。這說明儒家正統原本認為徵收公田力役（「藉」）才合於周禮；魯國改為親自丈量田畝並按比例徵糧（「十分取一」），雖被史官視為越禮之舉，卻誠實反映出諸侯國為求財源充足（「豐財」），不得不承認經濟現實的轉向。
+            </p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>詳解二：為何「按土地徵稅」會加速貴族封建城邦瓦解？</span>
+            <i data-lucide="chevron-down" class="accordion-icon" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-body" hidden>
+            <p>
+              在舊制下，世襲卿大夫掌握采邑內的土地與依附人口，國君無法繞過貴族得知實際耕地與產量。當稅制轉為「按畝計稅」後，國家必須建立土地清冊與基層徵收官吏；同時，原本隱匿在貴族私門下的勞動力開始轉化為獨立承擔田賦的農戶，血緣宗法的層層分封遂逐漸失去財政必要性。
+            </p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>詳解三：從魯國一隅到戰國變法的連續光譜</span>
+            <i data-lucide="chevron-down" class="accordion-icon" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-body" hidden>
+            <p>
+              初稅畝之後，各諸侯國相繼跟進稅賦改革，如晉國「作爰田」、楚國「量入修賦」、鄭國子產「作丘賦」。這些改革共同勾勒出春秋至戰國初期的制度趨勢：兵源與稅源合流，國家動員對象從「國人與貴族戰車」下移至「廣大耕戰農民」，為商鞅的全面制度重組鋪平道路。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 商鞅變法 -->
+    <section id="sec-shangyang" class="section-open reveal-section">
+      <span class="section-label">參、《商鞅變法》制度架構（西元前三五六年・前三五〇年）</span>
+      <h2>耕戰體系與中央集權：鍛造兩千年傳統帝國的制度底座</h2>
+      <p>
+        如果說魯國「初稅畝」拆開了井田舊制的缺口，那麼兩個多世紀後秦孝公任用商鞅推動的兩次變法，則是以極致的法家工程學，將土地私有、小農戶籍、軍功激勵與官僚郡縣焊接成一部前所未見的國家機器。
+      </p>
+      <p>
+        商鞅變法之所以能使偏居西陲的秦國脫胎換骨，進而支撐後續大一統帝國兩千餘年的制度骨架，關鍵在於其四大環環相扣的制度支柱——點選下列各欄，檢視其運作邏輯與深遠傳導效應：
+      </p>
+
+      <!-- Interactive 4 Pillars Explorer -->
+      <div class="pillars-grid" role="tablist" aria-label="商鞅變法四大制度支柱">
+        <button type="button" class="pillar-btn is-active" role="tab" aria-selected="true" onclick="selectPillar('farming', this)">
+          <span class="pillar-num">支柱 01</span>
+          <span class="pillar-title">耕戰與土地產權</span>
+          <span class="pillar-sub">開阡陌封疆・重農抑商</span>
+        </button>
+        <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar('merit', this)">
+          <span class="pillar-num">支柱 02</span>
+          <span class="pillar-title">軍功爵位制度</span>
+          <span class="pillar-sub">二十等爵・廢世卿世祿</span>
+        </button>
+        <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar('household', this)">
+          <span class="pillar-num">支柱 03</span>
+          <span class="pillar-title">戶籍分異與連坐</span>
+          <span class="pillar-sub">什伍編戶・小農析產</span>
+        </button>
+        <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar('central', this)">
+          <span class="pillar-num">支柱 04</span>
+          <span class="pillar-title">縣制與統一度量衡</span>
+          <span class="pillar-sub">官僚垂直管理・標準核算</span>
+        </button>
+      </div>
+
+      <div id="pillar-detail" class="pillar-detail-box" role="tabpanel" aria-live="polite">
+        <div class="pillar-detail-col">
+          <span class="dim-label">核心法令與具體設計</span>
+          <h3 id="pillar-heading">廢井田、開阡陌，建立法定土地產權</h3>
+          <p id="pillar-measure" style="margin: 0; font-size: 0.96875rem;">
+            徹底廢除周代封疆界限，承認民間自由開墾與土地買賣；同時推行「重農抑商」，對從事末業（商業）或怠惰者加重賦役或收為官奴，迫使全社會勞動力集中於糧食生產與戰時補給。
+          </p>
+        </div>
+        <div class="pillar-detail-col">
+          <span class="dim-label">財政與動員效應</span>
+          <p id="pillar-fiscal" style="margin: 0; font-size: 0.96875rem;">
+            消滅貴族世襲田產對租稅的截留，使全國每一塊可耕地直接對應中央田賦；「僇力本業，耕織致粟帛多者復其身」的激勵，讓秦國在短期內積累起支撐跨年大戰的充沛糧草庫存。
+          </p>
+        </div>
+        <div class="pillar-detail-col">
+          <span class="dim-label">兩千年帝國制度遺產</span>
+          <p id="pillar-legacy" style="margin: 0; font-size: 0.96875rem;">
+            確立傳統中國「以農立國、重本抑末」的長程財政基本國策，以及「自耕農土地私有＋國家直接課徵田賦」的基本產權財政結構。
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Household Division & Fiscal Reach Simulator -->
+      <div class="lab-grid">
+        <div>
+          <span class="tag">制度機制推演模型</span>
+          <h3 style="margin-top: var(--space-xs);">「分異令」與什伍連坐：國家權力如何穿透大家族？</h3>
+          <p style="font-size: 0.9375rem;">
+            商鞅頒布著名的分異令：「民有二男以上不分異者，倍其賦。」表面上是改變家庭倫理，實則是極其精準的<strong>財政擴張手術</strong>。宗法大家族聚居時，資產與勞動力容易在族長庇護下隱匿逃避賦役；強制拆分為核心小農戶並納入「五家為伍、十家為什」的戶籍連坐網後，國家立刻獲得成倍增長的直接課稅單位與兵源名冊。
+          </p>
+          <div class="control-field" style="margin-top: var(--space-md);">
+            <label class="control-label" for="slider-split">
+              <span>「分異令」執行徹底度（多子大家族析分為獨立小戶之比例）</span>
+              <span id="val-split" class="num-tabular">75%</span>
+            </label>
+            <input type="range" id="slider-split" min="0" max="100" step="5" value="75" oninput="updateShangYangSim()">
+          </div>
+          <p class="chart-source">
+            模型設定：以虛擬基準一百個多丁宗族大戶為初始群體（假設每大戶含平均兩組成年男丁核心），檢視分異析戶率變化下之「國家登錄稅戶數」與「戶均直接動員穿透度」相對變化趨勢。
+          </p>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-box-title">
+            <i data-lucide="users" width="16" height="16" aria-hidden="true"></i>
+            <span>編戶齊民效應即時推演（百族基準示意）</span>
+          </div>
+          <div class="sim-bars" style="margin-top: 0;">
+            <div class="sim-bar-row">
+              <div class="sim-bar-head">
+                <span>國家直轄納稅戶籍數（編戶規模）</span>
+                <span id="sy-households" class="num-tabular">175 戶</span>
+              </div>
+              <div class="sim-bar-track">
+                <div id="sy-households-bar" class="sim-bar-fill fill-primary" style="width: 87.5%;"></div>
+              </div>
+            </div>
+            <div class="sim-bar-row">
+              <div class="sim-bar-head">
+                <span>稅收與徭役可徵發覆蓋率（穿透宗族隱匿）</span>
+                <span id="sy-reach" class="num-tabular">85%</span>
+              </div>
+              <div class="sim-bar-track">
+                <div id="sy-reach-bar" class="sim-bar-fill fill-secondary" style="width: 85%;"></div>
+              </div>
+            </div>
+            <div class="sim-bar-row">
+              <div class="sim-bar-head">
+                <span>宗族庇護殘餘力（地方豪強截留風險）</span>
+                <span id="sy-clan" class="num-tabular">25%</span>
+              </div>
+              <div class="sim-bar-track">
+                <div id="sy-clan-bar" class="sim-bar-fill fill-context" style="width: 25%;"></div>
+              </div>
+            </div>
+          </div>
+          <p id="sy-note" style="font-size: 0.9rem; margin: var(--space-md) 0 0; color: var(--on-surface);">
+            <strong>編戶效應解析：</strong>高比例析產使個體小農直接暴露於郡縣官吏的「上計」簿冊之下，為秦國提供穩定且可計算的賦稅與兵源；同時也使小農失去宗族緩衝，對官府強制徵斂更加敏感脆弱。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 關鍵轉折對比與互動時間軸 -->
+    <section id="sec-compare" class="section-open reveal-section">
+      <span class="section-label">肆、制度比較與長程演進脈絡</span>
+      <h2>兩大轉折點系統對比：初稅畝 vs. 商鞅變法</h2>
+      <p>
+        魯國「初稅畝」與秦國「商鞅變法」相隔兩百三十餘年，分別代表制度轉型的<strong>「破局點」</strong>與<strong>「定型點」</strong>。下表從五個關鍵維度剖析兩者的繼承與躍遷關係：
+      </p>
+
+      <div class="table-scroll">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th scope="col">比較維度</th>
+              <th scope="col">魯國「初稅畝」（西元前五九四年）</th>
+              <th scope="col">秦國「商鞅變法」（西元前三五六年起）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>時代背景與危機</td>
+              <td>春秋中葉，井田公田效率崩壞、私田開墾普及，魯國面臨諸侯爭霸軍費不足的財政危機。</td>
+              <td>戰國群雄兼併白熱化，秦國積弱受制於魏，急需將全部社會人口與資源轉化為總體戰力。</td>
+            </tr>
+            <tr>
+              <td>核心財政原則</td>
+              <td>稅基由「人身力役」轉為「土地面積」，不論公田私田一律履畝按實物十分抽一。</td>
+              <td>將「田賦＋戶口人頭稅＋軍役徭役」高度綁定，搭配統一度量衡確保全國徵發標準一致。</td>
+            </tr>
+            <tr>
+              <td>產權與社會階層</td>
+              <td>事實承認私田占有，催生土地私有化萌芽與獨立自耕農階層，鬆動卿大夫宗族壟斷。</td>
+              <td>法律明文「廢井田、開阡陌」允許土地買賣；以「二十等軍功爵」徹底打碎世卿世祿舊貴族。</td>
+            </tr>
+            <tr>
+              <td>基層控制與行政</td>
+              <td>仍偏重賦稅技術層面的調整，尚未完全重塑全國性的基層戶籍與郡縣官僚網絡。</td>
+              <td>以「分異令」拆解宗法大戶、建立「什伍連坐」與全面「縣制」，實現政權直達個體農民。</td>
+            </tr>
+            <tr>
+              <td>國家形態意義</td>
+              <td>標誌封建城邦財政體系的瓦解開端，為向集權國家過渡提供稅制前提。</td>
+              <td>正式確立中央集權郡縣帝國的治理原型，奠定秦漢以降兩千餘年「編戶齊民」體制底座。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Timeline -->
+      <div style="margin-top: var(--space-xl);">
+        <div class="timeline-controls">
+          <div>
+            <span class="tag">長時段演進索引</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: 0;">中國古代國家與財稅制度演進時間軸</h3>
+          </div>
+          <div class="btn-group" style="margin-bottom: 0;" role="group" aria-label="篩選時間軸主題">
+            <button type="button" class="btn is-active" onclick="filterTimeline('all', this)">全部節點</button>
+            <button type="button" class="btn" onclick="filterTimeline('tax', this)">稅基與產權</button>
+            <button type="button" class="btn" onclick="filterTimeline('state', this)">國家機器與集權</button>
+          </div>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          點選任一歷史節點，展開該時期財政變革如何推動國家形態重塑的具體論點。
+        </p>
+
+        <div id="timeline-container" class="timeline-list" aria-live="polite">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 歷史影響與文獻出處 -->
+    <section id="sec-legacy" class="section-open reveal-section">
+      <span class="section-label">伍、制度影響、歷史反思與文獻依據</span>
+      <h2>兩千年帝國底座的韌性，與「財政之眼」的現代啟示</h2>
+      <div class="split-layout">
+        <div>
+          <p>
+            回望從《初稅畝》到《商鞅變法》的演進軌跡，古代中國之所以能率先建立幅員遼闊、延續兩千餘年的大一統郡縣帝國，其物質脊梁正是這套「編戶齊民＋小農土地稅＋垂直官僚稽核」的財政體系。它成功抑制了長期分裂的貴族封建割據，讓中央得以調度跨區域資源以應對邊防與大型水利工程。
+          </p>
+          <p>
+            然而，透過「財政之眼」審視其內在張力，亦能看見這套帝國底座的歷史代價：當國家強制穿透力極強、卻缺乏來自納稅人與社會共同體的制度化制約時，財政往往容易滑向過度汲取與「併稅重賦」的循環。一旦小農破產流亡或土地兼併劇烈，國家的稅基與統治正當性便會同時動搖。
+          </p>
+          <p>
+            這正是「國家形態三階段論」留給當代的核心啟示：從城邦到帝國，解決了「如何有效集中資源」的效率命題；而從帝國走向現代國家，關鍵則在於如何將財政的「強制性」納入法治與公共問責的框架之中，使稅收真正回歸「取之於公眾、用之於公共品」的現代公共財政本質。
+          </p>
+        </div>
+
+        <aside class="dossier-box">
+          <div class="dossier-box-title">
+            <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+            <span>核心啟示三要點</span>
+          </div>
+          <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.9375rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li><strong>稅制決定國家邊界：</strong>無法建立直接課稅能力的政權，難以維持大尺度領土與專業官僚組織。</li>
+            <li><strong>產權與稅收一體兩面：</strong>初稅畝與商鞅變法證明，國家唯有先承認（並登記）個體土地權益，才能建立穩定的現代化稅基。</li>
+            <li><strong>強制必須與公共性共生：</strong>缺乏公共回饋與預算透明的單向汲取，終將侵蝕稅源並引發周期性治理危機。</li>
+          </ol>
+        </aside>
+      </div>
+
+      <footer class="sources-footer">
+        <span class="section-label" style="color: var(--on-surface);">文獻依據與史料註記</span>
+        <p style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">
+          本專題內容架構與核心論點嚴格依據使用者提供之三篇文獻脈絡編撰，並輔以《春秋》三傳與《史記》相關確定史實校對年份與專有名詞；文內互動示意模型僅供呈現制度因果關係之用，非古代出土統計實數。
+        </p>
+        <div class="sources-grid">
+          <div class="source-card">
+            <strong style="color: var(--on-surface);">一、《財政之眼》</strong>
+            <p style="margin-top: var(--space-xs); margin-bottom: 0; font-size: 0.875rem;">
+              提供「城邦—帝國—現代國家」三階段國家形態轉型框架，以及公共財政兼具「公共性」與「強制性」的理論透視視角。
+            </p>
+          </div>
+          <div class="source-card">
+            <strong style="color: var(--on-surface);">二、《初稅畝》</strong>
+            <p style="margin-top: var(--space-xs); margin-bottom: 0; font-size: 0.875rem;">
+              聚焦魯宣公十五年（前594年）從「藉而不稅」的井田勞役轉為「履畝而稅」的歷史轉折，闡釋土地私有化萌芽與封建城邦瓦解之關聯。
+            </p>
+          </div>
+          <div class="source-card">
+            <strong style="color: var(--on-surface);">三、《商鞅變法》</strong>
+            <p style="margin-top: var(--space-xs); margin-bottom: 0; font-size: 0.875rem;">
+              解析秦孝公時期耕戰體系、二十等軍功爵、分異令與什伍連坐、普遍縣制與統一度量衡如何塑造傳統帝國兩千年的制度底座。
+            </p>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    // Data: Section 1 State Stages
+    const stateStages = {
+      citystate: {
+        title: `城邦國家：血緣分封與領主采邑`,
+        period: `西周至春秋前期・前十一至前六世紀`,
+        summary: `政權由國都城邑與周邊受封貴族采邑構成，王權並不直接管理基層農民。財政建立在身分依附與領主自領地（公田）的勞役產出之上，規模狹小且高度分散。`,
+        taxbase: `以「人身依附與勞役」為主，諸侯貢賦及農民在公田上的集體力役（「藉而不稅」）。`,
+        admin: `政令止於世襲貴族與大夫采邑，缺乏直屬中央的職業官僚與全國性戶籍簿冊。`,
+        publicGoods: `有限度的祭祀禮儀、宗族防衛與城郭修築，公共福利與治安高度依附於宗法血緣。`,
+        tension: `公田勞動誘因低落，一旦遭遇跨區域長期戰爭與鐵器開墾私田，貴族截留稅源導致國君財源枯竭。`
+      },
+      empire: {
+        title: `帝國國家：郡縣編戶與大一統汲取`,
+        period: `戰國變法至傳統帝國時期・前四世紀以降`,
+        summary: `透過郡縣官僚體系與編戶齊民制度，中央政權徹底瓦解世襲貴族采邑中介，將全國每一戶小農與每一畝可耕土地納入直接課稅與徵發名單。`,
+        taxbase: `「土地田賦（實物糧穀）＋戶口算賦與徭役」，配合統一度量衡與鹽鐵等專賣資源。`,
+        admin: `普遍推行郡縣制，由中央任免流官執行「上計」考核、戶籍清查（什伍編制）與田畝登錄。`,
+        publicGoods: `大尺度統一秩序、邊境常備軍防務、跨流域大型水利工程與全國官道驛傳系統。`,
+        tension: `皇權強制穿透力極強，但缺乏來自納稅人社群的制度性制衡；易因戰爭與官僚膨脹引發過度汲取與流民危機。`
+      },
+      modern: {
+        title: `現代國家：稅收法定與公共預算治理`,
+        period: `近現代憲政與工業商業社會轉型`,
+        summary: `國家財政從君主與朝廷的「家天下內庫」，轉化為受公民代議與法治約束的「公共財政」。稅收正當性不再僅依賴強制暴力，而取決於同意與公共服務回饋。`,
+        taxbase: `從單一農業田賦轉向多元商業交易、所得稅、增值稅與現代金融信用體系。`,
+        admin: `高度專業化、透明化的稅務稽徵與現代會計預算系統，受審計與代議機關監督。`,
+        publicGoods: `義務教育、公共衛生、社會保障網、現代基礎建設與法治產權保護。`,
+        tension: `需在「維持稅收公平與足夠公共支出」與「避免過度干預市場活力及債務膨脹」之間持續尋求制度平衡。`
+      }
+    };
+
+    const balanceModes = {
+      feudal: {
+        x: 71,
+        y: 128,
+        caption: `<strong>強制分散（城邦采邑期）：</strong>王室無法穿透貴族領地直接課稅，公共防務仰賴諸侯臨時勤王，結構脆弱易於分裂。`
+      },
+      imperial: {
+        x: 281,
+        y: 98,
+        caption: `<strong>高強制汲取（傳統集權帝國）：</strong>商鞅變法後確立極高的資源動員能力，能支撐大一統公共工程，但若缺少制衡易生過斂風險。`
+      },
+      civic: {
+        x: 281,
+        y: 40,
+        caption: `<strong>公共問責平衡（現代公共財政）：</strong>保留國家合法徵稅的強制保障，同時透過代議與預算公開，將資源精準轉化為高水平公共品。`
+      }
+    };
+
+    // Data: Section 3 Shang Yang Pillars
+    const shangYangPillars = {
+      farming: {
+        heading: `廢井田、開阡陌，建立法定土地產權`,
+        measure: `徹底廢除周代封疆界限，承認民間自由開墾與土地買賣；同時推行「重農抑商」，對從事末業（商業）或怠惰者加重賦役或收為官奴，迫使全社會勞動力集中於糧食生產與戰時補給。`,
+        fiscal: `消滅貴族世襲田產對租稅的截留，使全國每一塊可耕地直接對應中央田賦；「僇力本業，耕織致粟帛多者復其身」的激勵，讓秦國在短期內積累起支撐跨年大戰的充沛糧草庫存。`,
+        legacy: `確立傳統中國「以農立國、重本抑末」的長程財政基本國策，以及「自耕農土地私有＋國家直接課徵田賦」的基本產權財政結構。`
+      },
+      merit: {
+        heading: `二十等軍功爵：以戰功重新分配財富與身分`,
+        measure: `頒布「宗室非有軍功論，不得為屬籍」，徹底剝奪未立戰功貴族的世襲特權；建立從「公士」至「徹侯」的二十等軍功爵位，依斬首與戰績授與田宅、庶子與免役權。`,
+        fiscal: `把原本消耗於養活世襲貴族的國家資源，轉化為直接購買軍隊戰鬥力的高效激勵機制；打通庶民向上流動管道，將整個社會重組為「戰場立功換取田產」的動員體制。`,
+        legacy: `瓦解血緣身分壟斷，開啟官僚選拔與「以功授爵／察舉科舉」的功績主義先聲，深遠影響傳統帝國的社會流動架構。`
+      },
+      household: {
+        heading: `分異令與什伍連坐：直達個體農戶的社會網`,
+        measure: `強制「民有二男以上不分異者，倍其賦」，將宗法大家庭拆分為核心小農戶；並以五家為伍、十家為什編入戶籍，建立互相監督連坐與通行憑證（「照身貼」／符傳）制度。`,
+        fiscal: `倍增獨立承擔賦稅與徭役的「編戶」總數，杜絕人口勞動力在大家族或私門庇護下的隱匿流失，極大降低中央徵稅與徵兵的稽查成本。`,
+        legacy: `形成中國歷史上最具標誌性的「編戶齊民」結構——國家政權無需仰賴封建領主或地方教會，即可直接掌控億萬個體小農。`
+      },
+      central: {
+        heading: `普遍縣制與統一度量衡：標準化官僚帝國機器`,
+        measure: `第二次變法「集小鄉邑聚為縣，置令、丞，凡三十一縣」，由國君直接任免官吏取代貴族封君；頒布標準器物（如商鞅方升），嚴格統一全國的斗、桶、權、衡、丈、尺。`,
+        fiscal: `使全國田畝丈量、穀物徵收、官俸發放與軍糧運輸全部具備統一且可跨區稽核的計量標準，大幅消弭地方折算舞弊，構成中央「上計」考核的技術基礎。`,
+        legacy: `郡縣官僚體制與全國標準化度量衡成為秦漢統一後「百代猶行秦政法」的行政骨幹，維繫大一統帝國的運作尺度。`
+      }
+    };
+
+    // Data: Section 4 Timeline
+    const timelineEvents = [
+      {
+        id: `zhou`,
+        year: `西周至春秋前期`,
+        category: `tax`,
+        tag: `封建采邑原型`,
+        title: `井田制與「藉而不稅」的宗法貢賦體系`,
+        detail: `天子分封諸侯、卿大夫領有采邑，財政依賴身分血緣貢賦與農民在公田上的集體勞役。國家不直接對民間私田或個體農戶清查徵稅，呈現「城邦國家」的分散財政特徵。`
+      },
+      {
+        id: `594bce`,
+        year: `西元前 594 年`,
+        category: `tax`,
+        tag: `制度破局點`,
+        title: `魯國宣公十五年「初稅畝」`,
+        detail: `面對公田怠工與軍費激增，魯國打破禮制，改行「履畝而稅」，不論公田私田一律按土地面積十分抽一。此舉默許了私田占有的正當性，標誌稅基從「人身勞役」轉向「客觀田畝」，加速封建城邦解體。`
+      },
+      {
+        id: `spring-late`,
+        year: `前六至前五世紀`,
+        category: `state`,
+        tag: `列國擴散期`,
+        title: `鄭國「作丘賦」、晉國「作爰田」與戰國初變法先聲`,
+        detail: `春秋中後期，各強國相繼展開財稅與軍制改革（如魏國李悝「盡地力之教」與平糴法），將軍賦負擔與土地產權擴大至更廣泛的庶民農戶，為戰國全面變法積累經驗。`
+      },
+      {
+        id: `356bce`,
+        year: `西元前 356 年`,
+        category: `state`,
+        tag: `變法啟動`,
+        title: `商鞅第一次變法：連坐、軍功爵與分異令`,
+        detail: `秦孝公起用商鞅，推行什伍連坐、重農抑商、頒布二十等軍功爵制擊碎宗室世襲特權，並以「二男以上不分異倍其賦」強制析分宗法大家族，迅速擴大國家直接掌握的納稅戶數與兵源。`
+      },
+      {
+        id: `350bce`,
+        year: `西元前 350 年`,
+        category: `tax`,
+        tag: `帝國定型點`,
+        title: `商鞅第二次變法：開阡陌、普遍縣制與統一度量衡`,
+        detail: `遷都咸陽，廢除井田封疆允許土地自由買賣，集小邑為三十一縣並由中央派遣令丞治理，同時頒行標準度量衡（如商鞅方升），正式完成集權帝國的財政與行政底座。`
+      },
+      {
+        id: `221bce`,
+        year: `西元前 221 年`,
+        category: `state`,
+        tag: `體制推廣`,
+        title: `秦統一天下，郡縣制與「使黔首自實田」推向全國`,
+        detail: `秦朝將商鞅奠定的耕戰與郡縣財政模式擴及九州，「海內為郡縣，法令由一統」，確立了此後兩千餘年傳統帝國「編戶齊民＋土地田賦＋官僚上計」的長程穩定原型。`
+      },
+      {
+        id: `modern`,
+        year: `現代國家轉型`,
+        category: `state`,
+        tag: `財政之眼反思`,
+        title: `從「帝國汲取財政」邁向「法治公共財政」`,
+        detail: `依據《財政之眼》三階段論，現代國家須承繼高度整合的徵稅能力，同時透過代議制、預算公開與權力制約，讓財政從「強制汲取工具」昇華為「提供公共品與保障公民權利的制度契約」。`
+      }
+    ];
+
+    let currentChushumuMode = 'jingtian';
+    let currentTimelineFilter = 'all';
+    let selectedTimelineId = '594bce';
+
+    function selectStateStage(stageKey, btnEl) {
+      const data = stateStages[stageKey];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('[data-stage]');
+      btns.forEach(function(b) { b.classList.remove('is-active'); });
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const map = {
+        'stage-title': data.title,
+        'stage-period': data.period,
+        'stage-summary': data.summary,
+        'stage-taxbase': data.taxbase,
+        'stage-admin': data.admin,
+        'stage-public': data.publicGoods,
+        'stage-tension': data.tension
+      };
+      Object.keys(map).forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = map[id];
+      });
+    }
+
+    function selectBalanceMode(modeKey, btnEl) {
+      const data = balanceModes[modeKey];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('[data-balance]');
+      btns.forEach(function(b) { b.classList.remove('is-active'); });
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const ring = document.getElementById('svg-focal-ring');
+      const dot = document.getElementById('svg-focal-dot');
+      const caption = document.getElementById('balance-caption');
+
+      if (ring) {
+        ring.setAttribute('cx', String(data.x));
+        ring.setAttribute('cy', String(data.y));
+      }
+      if (dot) {
+        dot.setAttribute('x', String(data.x - 6));
+        dot.setAttribute('y', String(data.y - 6));
+      }
+      if (caption) {
+        caption.innerHTML = data.caption;
+      }
+    }
+
+    function setChushumuMode(mode) {
+      currentChushumuMode = mode;
+      const btnOld = document.getElementById('btn-jingtian');
+      const btnNew = document.getElementById('btn-shuimu');
+      if (btnOld && btnNew) {
+        btnOld.classList.toggle('is-active', mode === 'jingtian');
+        btnNew.classList.toggle('is-active', mode === 'shuimu');
+      }
+      updateChushumuLab();
+    }
+
+    function updateChushumuLab() {
+      const privSlider = document.getElementById('slider-private-land');
+      const effortSlider = document.getElementById('slider-effort');
+      if (!privSlider || !effortSlider) return;
+
+      const privPct = Number(privSlider.value);
+      const effortPct = Number(effortSlider.value);
+
+      const valPriv = document.getElementById('val-private-land');
+      const valEffort = document.getElementById('val-effort');
+      if (valPriv) valPriv.textContent = `${privPct}%`;
+      if (valEffort) valEffort.textContent = `${effortPct}%`;
+
+      let stateScore = 0;
+      let farmerScore = 0;
+
+      const modeTag = document.getElementById('lab-mode-tag');
+      const modeHeading = document.getElementById('lab-mode-heading');
+      const taxBaseEl = document.getElementById('metric-taxbase');
+      const taxBaseNote = document.getElementById('metric-taxbase-note');
+      const propEl = document.getElementById('metric-property');
+      const propNote = document.getElementById('metric-property-note');
+      const outEl = document.getElementById('metric-outcome');
+      const outNote = document.getElementById('metric-outcome-note');
+
+      if (currentChushumuMode === 'jingtian') {
+        // Under jingtian, state only gets output from remaining public land * effortPct
+        const publicShare = 100 - privPct;
+        stateScore = Math.round((publicShare * (effortPct / 100)) * 0.65);
+        if (stateScore < 8) stateScore = 8;
+        if (stateScore > 95) stateScore = 95;
+        farmerScore = Math.min(92, Math.max(25, Math.round(privPct * 0.95 + (100 - effortPct) * 0.25)));
+
+        if (modeTag) modeTag.textContent = `當前檢視：井田制（徵收人身勞役）`;
+        if (modeHeading) modeHeading.textContent = `公田怠工與稅基流失的結構困局`;
+        if (taxBaseEl) taxBaseEl.textContent = `公田力役`;
+        if (taxBaseNote) taxBaseNote.textContent = `依附身分`;
+        if (propEl) propEl.textContent = `貴族領有`;
+        if (propNote) propNote.textContent = `私田處於灰色地帶`;
+        if (outEl) outEl.textContent = stateScore < 30 ? `國庫嚴重空虛` : `稅源受限於力役`;
+        if (outNote) outNote.textContent = `私田愈多，公田愈荒`;
+      } else {
+        // Under chushumu, state taxes 10% across ALL cultivated area (public + private) with high private incentive
+        const totalOutput = 100 + privPct * 0.5;
+        stateScore = Math.min(95, Math.max(45, Math.round(totalOutput * 0.48)));
+        farmerScore = Math.min(95, Math.max(55, Math.round(totalOutput * 0.56)));
+
+        if (modeTag) modeTag.textContent = `當前檢視：魯國初稅畝（履畝而稅）`;
+        if (modeHeading) modeHeading.textContent = `承認實際耕畝，國庫與生產誘因同步擴張`;
+        if (taxBaseEl) taxBaseEl.textContent = `全部耕地面積`;
+        if (taxBaseNote) taxBaseNote.textContent = `不論公私十分抽一`;
+        if (propEl) propEl.textContent = `私有權萌芽`;
+        if (propNote) propNote.textContent = `實質占有獲默許`;
+        if (outEl) outEl.textContent = `豐財與封建鬆動`;
+        if (outNote) outNote.textContent = `開創直接課稅先河`;
+      }
+
+      const barStateNum = document.getElementById('bar-state-num');
+      const barStateFill = document.getElementById('bar-state-fill');
+      const barFarmerNum = document.getElementById('bar-farmer-num');
+      const barFarmerFill = document.getElementById('bar-farmer-fill');
+
+      if (barStateNum) barStateNum.textContent = `${stateScore} 單位`;
+      if (barStateFill) barStateFill.style.width = `${stateScore}%`;
+      if (barFarmerNum) barFarmerNum.textContent = `${farmerScore} 單位`;
+      if (barFarmerFill) barFarmerFill.style.width = `${farmerScore}%`;
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const body = btn.nextElementSibling;
+      if (body) {
+        if (expanded) {
+          body.setAttribute('hidden', '');
+        } else {
+          body.removeAttribute('hidden');
+        }
+      }
+    }
+
+    function selectPillar(key, btnEl) {
+      const data = shangYangPillars[key];
+      if (!data) return;
+
+      const tabs = document.querySelectorAll('.pillar-btn');
+      tabs.forEach(function(t) {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+
+      const h = document.getElementById('pillar-heading');
+      const m = document.getElementById('pillar-measure');
+      const f = document.getElementById('pillar-fiscal');
+      const l = document.getElementById('pillar-legacy');
+
+      if (h) h.textContent = data.heading;
+      if (m) m.textContent = data.measure;
+      if (f) f.textContent = data.fiscal;
+      if (l) l.textContent = data.legacy;
+    }
+
+    function updateShangYangSim() {
+      const slider = document.getElementById('slider-split');
+      if (!slider) return;
+
+      const pct = Number(slider.value);
+      const valEl = document.getElementById('val-split');
+      if (valEl) valEl.textContent = `${pct}%`;
+
+      // Base 100 clan households -> up to 200 nuclear households
+      const households = 100 + pct;
+      const householdsPct = Math.round((households / 200) * 100);
+      const reachPct = Math.min(98, Math.round(40 + pct * 0.6));
+      const clanPct = Math.max(5, 100 - pct);
+
+      const hText = document.getElementById('sy-households');
+      const hBar = document.getElementById('sy-households-bar');
+      const rText = document.getElementById('sy-reach');
+      const rBar = document.getElementById('sy-reach-bar');
+      const cText = document.getElementById('sy-clan');
+      const cBar = document.getElementById('sy-clan-bar');
+      const noteEl = document.getElementById('sy-note');
+
+      if (hText) hText.textContent = `${households} 戶`;
+      if (hBar) hBar.style.width = `${householdsPct}%`;
+      if (rText) rText.textContent = `${reachPct}%`;
+      if (rBar) rBar.style.width = `${reachPct}%`;
+      if (cText) cText.textContent = `${clanPct}%`;
+      if (cBar) cBar.style.width = `${clanPct}%`;
+
+      if (noteEl) {
+        if (pct < 35) {
+          noteEl.innerHTML = `<strong>宗族庇護階段：</strong>多丁大戶仍由族長統籌生產與納賦，官府難以精確掌握戶內實有人丁，徵稅與動員常受地方宗法網絡阻隔。`;
+        } else if (pct < 75) {
+          noteEl.innerHTML = `<strong>過渡析分階段：</strong>分異令迫使大量兄弟分戶立籍，國家直接掌控的稅戶數量顯著爬升，舊宗族勢力對稅源的截留逐步瓦解。`;
+        } else {
+          noteEl.innerHTML = `<strong>編戶齊民定型：</strong>高比例析產使個體小農直接暴露於郡縣官吏的「上計」簿冊之下，為秦國提供穩定且可計算的賦稅與兵源；同時也使小農失去宗族緩衝，對官府強制徵斂更加敏感脆弱。`;
+        }
+      }
+    }
+
+    function filterTimeline(cat, btnEl) {
+      currentTimelineFilter = cat;
+      const btns = document.querySelectorAll('.timeline-controls .btn');
+      btns.forEach(function(b) { b.classList.remove('is-active'); });
+      if (btnEl) btnEl.classList.add('is-active');
+      renderTimeline();
+    }
+
+    function selectTimelineEvent(id) {
+      selectedTimelineId = id;
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      if (!container) return;
+
+      const filtered = timelineEvents.filter(function(ev) {
+        return currentTimelineFilter === 'all' || ev.category === currentTimelineFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="padding: var(--space-md) 0;">此篩選條件下尚無時間節點。</p>`;
+        return;
+      }
+
+      const hasSelected = filtered.some(function(ev) { return ev.id === selectedTimelineId; });
+      if (!hasSelected) {
+        selectedTimelineId = filtered[0].id;
+      }
+
+      let html = ``;
+      filtered.forEach(function(ev) {
+        const isSel = ev.id === selectedTimelineId;
+        html += `
+          <div class="timeline-row ${isSel ? 'is-selected' : ''}" role="button" tabindex="0" aria-expanded="${isSel ? 'true' : 'false'}" onclick="selectTimelineEvent('${ev.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTimelineEvent('${ev.id}');}">
+            <div class="timeline-year num-tabular">${ev.year}</div>
+            <div>
+              <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.0625rem;">${ev.title}</div>
+              ${isSel ? `<div class="timeline-detail">${ev.detail}</div>` : ``}
+            </div>
+            <div>
+              <span class="tag" style="${isSel ? 'color: var(--on-primary-container);' : ''}">${ev.tag}</span>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function initPage() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      updateChushumuLab();
+      updateShangYangSim();
+      renderTimeline();
+
+      // Scroll reveal observer
+      const sections = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        sections.forEach(function(sec) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.95) {
+            sec.classList.add('is-pending');
+          }
+        });
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        sections.forEach(function(sec) { observer.observe(sec); });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>
